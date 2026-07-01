@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Students</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>FaceAttend</h2>
+    <a href="/">Dashboard</a>
+    <a href="/add-student">Add Student</a>
+    <a href="/students">Manage Students</a>
+    <a href="/mark-attendance">Mark Attendance</a>
+    <a href="/attendance">Attendance</a>
+    <a href="/export">Export CSV</a>
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Manage Students</h1>
+        <p>View and manage all registered students in the face dataset</p>
+    </div>
+
+    <div class="table-card">
+
+        <div class="table-header">
+            <h2>Registered Students</h2>
+            <a href="/add-student" class="small-btn">Add New Student</a>
+        </div>
+
+        <table>
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Roll Number</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for record in records %}
+            <tr>
+                <td>{{ record[0] }}</td>
+                <td>{{ record[1] }}</td>
+                <td>{{ record[2] }}</td>
+                <td>Registered</td>
+                <td>
+                    <a 
+                        href="/delete-student/{{ record[0] }}" 
+                        class="delete-btn"
+                        onclick="return confirm('Are you sure you want to delete this student permanently?');"
+                    >
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

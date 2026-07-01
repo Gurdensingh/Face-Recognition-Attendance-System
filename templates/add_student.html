@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Attendance System</h2>
+    <a href="/">Dashboard</a>
+    <a href="/add-student">Add Student</a>
+    <a href="/students">Manage Students</a>
+    <a href="/mark-attendance">Mark Attendance</a>
+    <a href="/attendance">Attendance</a>
+    <a href="/export">Export CSV</a>
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Add New Student</h1>
+        <p>Register student details and capture face dataset</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Student Registration</h2>
+
+        <form method="POST">
+            <label>Student Name</label>
+            <input type="text" name="name" placeholder="Enter full name" required>
+
+            <label>Roll Number</label>
+            <input type="text" name="roll" placeholder="Enter Roll Number" required>
+
+            <button type="submit" class="btn primary">
+                Save & Capture Face
+            </button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
